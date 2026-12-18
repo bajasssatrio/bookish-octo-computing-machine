@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspired — TikTok Content Studio</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141821;
+      --border: #252b3b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #fe2c55;
+      --accent-hover: #e02048;
+      --cyan: #25f4ee;
+      --ok: #10b981;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 16px;
+    }
+    .container { width: 100%; max-width: 680px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--accent));
+      display: grid; place-items: center; font-weight: 800; color: #000;
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 10px; padding: 12px 20px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: 0.15s ease;
+    }
+    .btn-tiktok { background: var(--accent); color: #fff; }
+    .btn-tiktok:hover { background: var(--accent-hover); }
+    .btn-secondary { background: #1f2533; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #293142; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .profile {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .profile-info { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 54px; height: 54px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--cyan); background: #222;
+    }
+    .badge {
+      display: inline-block; font-size: 0.75rem; padding: 3px 8px;
+      border-radius: 999px; background: rgba(37, 244, 238, 0.12); color: var(--cyan);
+      margin-top: 4px;
+    }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; margin-top: 14px; }
+    input[type="text"], select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #0e1118; color: var(--text);
+      font-size: 0.95rem;
+    }
+    input[type="file"] {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px dashed var(--border); background: #0e1118; color: var(--muted);
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .checks { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+    .check-item { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--text); margin: 0; cursor: pointer; }
+    .consent-box {
+      margin-top: 16px; padding: 12px; border-radius: 8px;
+      background: rgba(254, 44, 85, 0.08); border: 1px solid rgba(254, 44, 85, 0.3);
+      font-size: 0.86rem;
+    }
+    .status {
+      margin-top: 16px; padding: 12px 14px; border-radius: 8px; font-size: 0.9rem;
+      display: none; word-break: break-word;
+    }
+    .status.ok { display: block; background: rgba(16, 185, 129, 0.12); border: 1px solid var(--ok); color: #a7f3d0; }
+    .status.err { display: block; background: rgba(239, 68, 68, 0.12); border: 1px solid var(--err); color: #fecaca; }
+    .status.info { display: block; background: rgba(37, 244, 238, 0.1); border: 1px solid var(--cyan); color: #cffafe; }
+    footer { margin-top: 12px; font-size: 0.82rem; color: var(--muted); display: flex; gap: 16px; }
+    footer a { color: var(--muted); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">I</div>
+        <div>
+          <h1>Inspired</h1>
+          <div style="font-size: 0.8rem; color: var(--muted);">TikTok Content Publishing Studio</div>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn btn-secondary hidden" onclick="logout()">Disconnect</button>
+    </header>
+
+    <!-- Logged-out View -->
+    <div id="loginCard" class="card">
+      <h2 style="margin-top: 0;">Connect your TikTok Account</h2>
+      <p style="color: var(--muted); line-height: 1.55;">
+        Sign in with TikTok OAuth to view your profile and publish or upload short videos directly from <strong>Inspired</strong>.
+      </p>
+      <a href="/auth/tiktok" class="btn btn-tiktok">Connect / Login with TikTok</a>
+    </div>
+
+    <!-- Logged-in View -->
+    <div id="appView" class="hidden">
+      <div class="card">
+        <div class="profile">
+          <div class="profile-info">
+            <img id="avatarImg" class="avatar" src="" alt="TikTok Avatar">
+            <div>
+              <div id="displayName" style="font-weight: 700; font-size: 1.1rem;">TikTok User</div>
+              <div id="creatorHandle" style="font-size: 0.84rem; color: var(--muted);"></div>
+              <span class="badge">Connected via TikTok OAuth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top: 0;">Upload &amp; Publish Video</h2>
+        <form id="uploadForm">
+          <label for="videoFile">Select Short Video (.mp4, .mov, .webm)</label>
+          <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm" required>
+
+          <div class="row">
+            <div>
+              <label for="publishMode">Publish Mode</label>
+              <select id="publishMode" onchange="toggleDirectPostFields()">
+                <option value="direct">Direct Post (video.publish)</option>
+                <option value="inbox">Send to TikTok Draft/Inbox (video.upload)</option>
+              </select>
+            </div>
+            <div id="privacyWrapper">
+              <label for="privacyLevel">Privacy Level</label>
+              <select id="privacyLevel">
+                <option value="SELF_ONLY">Only Me (SELF_ONLY)</option>
+                <option value="PUBLIC_TO_EVERYONE">Everyone (PUBLIC_TO_EVERYONE)</option>
+                <option value="MUTUAL_FOLLOW_FRIENDS">Friends (MUTUAL_FOLLOW_FRIENDS)</option>
+                <option value="FOLLOWER_OF_CREATOR">Followers (FOLLOWER_OF_CREATOR)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="directFields">
+            <label for="caption">Title / Caption</label>
+            <textarea id="caption" rows="2" maxlength="2200" placeholder="Write a caption for your TikTok video... #inspired"></textarea>
+
+            <div class="checks">
+              <label class="check-item"><input type="checkbox" id="allowComment" checked> Allow Comments</label>
+              <label class="check-item"><input type="checkbox" id="allowDuet" checked> Allow Duet</label>
+              <label class="check-item"><input type="checkbox" id="allowStitch" checked> Allow Stitch</label>
+            </div>
+
+            <div class="consent-box">
+              <label class="check-item">
+                <input type="checkbox" id="confirmPublish" required>
+                <span>I confirm publishing this video to my TikTok account (<strong id="confirmName">account</strong>) with the selected privacy settings.</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <button id="submitBtn" type="submit" class="btn btn-tiktok">Upload &amp; Post to TikTok</button>
+          </div>
+        </form>
+
+        <div id="statusBox" class="status"></div>
+      </div>
+    </div>
+
+    <footer>
+      <a href="/terms.html" target="_blank">Terms of Service</a>
+      <a href="/privacy.html" target="_blank">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function showStatus(type, msg) {
+      const box = $("statusBox");
+      box.className = `status ${type}`;
+      box.innerHTML = msg;
+    }
+
+    function toggleDirectPostFields() {
+      const isDirect = $("publishMode").value === "direct";
+      $("directFields").classList.toggle("hidden", !isDirect);
+      $("privacyWrapper").classList.toggle("hidden", !isDirect);
+      $("confirmPublish").required = isDirect;
+      $("submitBtn").textContent = isDirect ? "Upload & Post to TikTok" : "Upload to TikTok Inbox/Draft";
+    }
+
+    async function loadSession() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("error")) {
+        showStatus("err", `OAuth Error: ${params.get("error")}`);
+      }
+
+      const res = await fetch("/api/me");
+      if (!res.ok) {
+        $("loginCard").classList.remove("hidden");
+        $("appView").classList.add("hidden");
+        $("logoutBtn").classList.add("hidden");
+        return;
+      }
+
+      const data = await res.json();
+      $("loginCard").classList.add("hidden");
+      $("appView").classList.remove("hidden");
+      $("logoutBtn").classList.remove("hidden");
+
+      $("displayName").textContent = data.user.display_name || "TikTok User";
+      $("confirmName").textContent = data.user.display_name || "TikTok Account";
+      $("avatarImg").src = data.user.avatar_url || "";
+
+      if (data.creator && Array.isArray(data.creator.privacy_level_options) && data.creator.privacy_level_options.length) {
+        if (data.creator.creator_username) {
+          $("creatorHandle").textContent = `@${data.creator.creator_username}`;
+        }
+        const select = $("privacyLevel");
+        select.innerHTML = "";
+        const labels = {
+          PUBLIC_TO_EVERYONE: "Everyone (PUBLIC_TO_EVERYONE)",
+          MUTUAL_FOLLOW_FRIENDS: "Friends (MUTUAL_FOLLOW_FRIENDS)",
+          FOLLOWER_OF_CREATOR: "Followers (FOLLOWER_OF_CREATOR)",
+          SELF_ONLY: "Only Me (SELF_ONLY)"
+        };
+        data.creator.privacy_level_options.forEach((opt) => {
+          const o = document.createElement("option");
+          o.value = opt;
+          o.textContent = labels[opt] || opt;
+          select.appendChild(o);
+        });
+      }
+    }
+
+    $("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = $("videoFile").files[0];
+      if (!file) return;
+
+      const btn = $("submitBtn");
+      btn.disabled = true;
+      showStatus("info", "Initializing upload and sending video to TikTok...");
+
+      try {
+        const meta = {
+          mode: $("publishMode").value,
+          title: $("caption").value.trim(),
+          privacy_level: $("privacyLevel").value,
+          disable_comment: !$("allowComment").checked,
+          disable_duet: !$("allowDuet").checked,
+          disable_stitch: !$("allowStitch").checked,
+          file_name: file.name,
+          mime_type: file.type || "video/mp4"
+        };
+
+        const res = await fetch("/api/upload", {
+          method: "POST",
+          headers: {
+            "X-Upload-Meta": encodeURIComponent(JSON.stringify(meta)),
+            "Content-Type": file.type || "video/mp4"
+          },
+          body: file
+        });
+
+        const result = await res.json();
+        if (!res.ok) {
+          throw new Error(result.error || "Upload failed");
+        }
+
+        const publishId = result.publish_id;
+        showStatus("info", `Video uploaded! Publish ID: <code>${publishId}</code>. Checking TikTok status...`);
+
+        // Poll status a few times
+        for (let i = 0; i < 6; i++) {
+          await new Promise((r) => setTimeout(r, 2500));
+          const stRes = await fetch(`/api/status?publish_id=${encodeURIComponent(publishId)}`);
+          const stData = await stRes.json();
+          const status = stData?.data?.status;
+          if (status === "PUBLISH_COMPLETE" || status === "SEND_TO_USER_INBOX") {
+            showStatus("ok", `<strong>Success!</strong> Status: <code>${status}</code><br>Publish ID: <code>${publishId}</code><br>Check your TikTok profile or Inbox/Notifications.`);
+            btn.disabled = false;
+            return;
+          }
+          if (status === "FAILED") {
+            throw new Error(`TikTok publish failed: ${stData?.data?.fail_reason || "Unknown reason"}`);
+          }
+        }
+
+        showStatus("ok", `<strong>Upload Submitted!</strong> Publish ID: <code>${publishId}</code>. TikTok is still processing the video—check your TikTok account shortly.`);
+      } catch (err) {
+        showStatus("err", err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function logout() {
+      await fetch("/api/logout", { method: "POST" });
+      window.location.href = "/";
+    }
+
+    loadSession();
+  </script>
+</body>
+</html>
