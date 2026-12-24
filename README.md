@@ -1,31 +1,37 @@
-# Inspired — TikTok App Demo
+# Inspired — TikTok Content Publishing Studio
 
-Aplikasi web sederhana untuk demo **TikTok Login Kit (OAuth)** & **Content Posting API** sesuai kebutuhan App Review TikTok.
+Aplikasi web resmi di **https://inspired.my.id** untuk integrasi **TikTok Login Kit (OAuth 2.0 + PKCE)** dan **Content Posting API** (`user.info.basic`, `video.publish`, `video.upload`), siap dideploy ke **Vercel**.
 
-## Cara Menjalankan
+## Struktur Utama
 
-1. **Siapkan `.env`**
-   Salin `.env.example` menjadi `.env`, lalu isi `TIKTOK_CLIENT_KEY` dan `TIKTOK_CLIENT_SECRET` dari TikTok Developer Portal:
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+- `index.html` — Website produk resmi Inspired + Studio Upload & Publish TikTok.
+- `api/` — Vercel Serverless Functions (`/api/me`, `/api/logout`, `/api/upload`, `/api/status`, `/api/auth/tiktok`, `/api/auth/callback`).
+- `lib/tiktok.mjs` — Shared OAuth, session cookie terenkripsi (AES-256-GCM), dan integrasi TikTok API.
+- `vercel.json` — Rewrite `/auth/tiktok` & `/auth/callback` ke Serverless Functions.
+- `server.mjs` — Runner lokal (`node server.mjs`) untuk pengujian di `http://localhost:3000`.
+- `terms.html` & `privacy.html` — Dokumen Terms of Service & Privacy Policy.
 
-2. **Daftarkan Redirect URI di TikTok Developer Portal**
-   Pastikan pada pengaturan **Login Kit** di TikTok Developer Portal, Redirect URI berikut sudah ditambahkan:
-   ```
-   http://localhost:3000/auth/callback
-   ```
+## Deploy ke Vercel (`https://inspired.my.id`)
 
-3. **Jalankan Server**
-   ```powershell
-   node server.mjs
-   ```
-   Buka browser dan kunjungi `http://localhost:3000`.
+1. **Push perubahan ke GitHub** lalu import repositori di Vercel Dashboard.
+2. **Hubungkan domain `inspired.my.id`** pada *Project Settings → Domains*.
+3. **Isi Environment Variables di Vercel** (*Project Settings → Environment Variables*):
+   - `TIKTOK_CLIENT_KEY`
+   - `TIKTOK_CLIENT_SECRET`
+   - `TIKTOK_REDIRECT_URI` = `https://inspired.my.id/auth/callback`
+   - `SESSION_SECRET` = *(string acak panjang minimal 32 karakter)*
+4. **Update TikTok Developer Portal**:
+   - **Website URL**: `https://inspired.my.id`
+   - **Terms of Service URL**: `https://inspired.my.id/terms.html`
+   - **Privacy Policy URL**: `https://inspired.my.id/privacy.html`
+   - **Login Kit Redirect URI**: `https://inspired.my.id/auth/callback`
+   - Verifikasi domain `inspired.my.id` di TikTok Developer Portal.
 
-## Alur Demo App Review TikTok
+## Pengujian Lokal
 
-1. **Halaman Awal:** Tampilkan `http://localhost:3000` di browser (terlihat address bar dan tombol **Connect / Login with TikTok**).
-2. **OAuth Login:** Klik **Connect / Login with TikTok** → muncul halaman izin TikTok dengan daftar scope (`user.info.basic`, `video.publish`, `video.upload`) → klik **Authorize**.
-3. **Bukti Profil (`user.info.basic`):** Setelah kembali ke aplikasi, nama dan foto profil akun TikTok tampil di UI.
-4. **Upload / Direct Post:** Pilih video pendek → isi Caption, pilih Privacy Level, centang konfirmasi → klik **Upload & Post to TikTok** hingga muncul status berhasil (`PUBLISH_COMPLETE` atau `SEND_TO_USER_INBOX`).
-5. **Hasil di TikTok:** Buka akun TikTok tes di HP/web untuk menunjukkan video sudah masuk ke Profile atau Inbox/Draft.
+```powershell
+Copy-Item .env.example .env
+# Isi TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, dan set TIKTOK_REDIRECT_URI=http://localhost:3000/auth/callback untuk tes lokal
+node server.mjs
+```
+Buka `http://localhost:3000`.

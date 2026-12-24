@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/auth/tiktok", "destination": "/api/auth/tiktok" },
+    { "source": "/auth/callback", "destination": "/api/auth/callback" }
+  ]
+}

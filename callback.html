@@ -14,7 +14,7 @@
   <p>Redirecting back to <strong>Inspired</strong>...</p>
   <p id="fallback"></p>
   <script>
-    const target = "http://localhost:3000/auth/callback" + window.location.search;
+    const target = window.location.origin + "/auth/callback" + window.location.search;
     document.getElementById("fallback").innerHTML =
       `If you are not redirected automatically, <a href="${target}">click here</a>.`;
     window.location.replace(target);

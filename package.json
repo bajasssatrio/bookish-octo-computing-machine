@@ -1,0 +1,14 @@
+{
+  "name": "inspired",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Inspired — TikTok Login Kit & Content Publishing Studio",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

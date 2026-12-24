@@ -3,22 +3,678 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inspired - Legal Documents</title>
+  <title>Inspired — Official TikTok Content Publishing Studio</title>
+  <meta name="description" content="Inspired is a web-based creator studio that lets TikTok creators connect securely via TikTok OAuth, upload short videos, configure privacy settings, and publish directly or send drafts to TikTok.">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-    h1 { border-bottom: 1px solid #ddd; padding-bottom: 10px; }
-    ul { padding-left: 20px; }
-    li { margin: 10px 0; }
-    a { color: #0969da; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    :root {
+      --bg: #090b10;
+      --surface: #121620;
+      --surface-alt: #181e2c;
+      --border: #252d3f;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #fe2c55;
+      --accent-hover: #e02048;
+      --cyan: #25f4ee;
+      --ok: #10b981;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(37, 244, 238, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(254, 44, 85, 0.1), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; }
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .navbar {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(9, 11, 16, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #05070b;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 1.1rem; line-height: 1.1; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+    .btn-tiktok { background: var(--accent); color: #fff; }
+    .btn-tiktok:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #222a3d; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    main { flex: 1; padding: 36px 0 56px; }
+    .hero {
+      background: linear-gradient(180deg, rgba(24, 30, 44, 0.8), rgba(18, 22, 32, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(37, 244, 238, 0.1);
+      color: var(--cyan);
+      border: 1px solid rgba(37, 244, 238, 0.25);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      max-width: 660px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 1rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .scope-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--cyan);
+      background: rgba(37, 244, 238, 0.08);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .step-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(254, 44, 85, 0.16);
+      color: #ff8fa6;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+    .step-item h4 { margin: 0 0 6px; font-size: 0.95rem; }
+    .step-item p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .studio-wrap { max-width: 680px; margin: 0 auto; }
+    .profile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .profile-info { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+      background: #222;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(37, 244, 238, 0.12);
+      color: var(--cyan);
+      margin-top: 4px;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0c0f16;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: #0c0f16;
+      color: var(--muted);
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .checks { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin: 0;
+      cursor: pointer;
+    }
+    .consent-box {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(254, 44, 85, 0.08);
+      border: 1px solid rgba(254, 44, 85, 0.3);
+      font-size: 0.86rem;
+    }
+    .status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+    .status.ok { display: block; background: rgba(16, 185, 129, 0.12); border: 1px solid var(--ok); color: #a7f3d0; }
+    .status.err { display: block; background: rgba(239, 68, 68, 0.12); border: 1px solid var(--err); color: #fecaca; }
+    .status.info { display: block; background: rgba(37, 244, 238, 0.1); border: 1px solid var(--cyan); color: #cffafe; }
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 20px 0 28px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); text-decoration: underline; }
+    .hidden { display: none; }
+    @media (max-width: 720px) {
+      .grid-3, .steps-list, .row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 26px 20px; }
+    }
   </style>
 </head>
 <body>
-  <h1>Inspired</h1>
-  <p>Official legal documents for the <strong>Inspired</strong> application:</p>
-  <ul>
-    <li><a href="terms.html">Terms of Service</a></li>
-    <li><a href="privacy.html">Privacy Policy</a></li>
-  </ul>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <div class="logo">I</div>
+        <div>
+          <div class="brand-title">Inspired</div>
+          <div class="brand-sub">TikTok Content Publishing Studio</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+      <div>
+        <a id="navLoginBtn" href="/auth/tiktok" class="btn btn-tiktok">Connect TikTok</a>
+        <button id="logoutBtn" class="btn btn-secondary hidden" onclick="logout()">Disconnect</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalStatus" class="status"></div>
+
+    <!-- Public Product Website + Login View -->
+    <div id="landingView">
+      <section class="hero">
+        <span class="pill">Official Creator Publishing Tool &bull; inspired.my.id</span>
+        <h1>Publish &amp; Manage Your TikTok Video Workflows in One Studio</h1>
+        <p>
+          <strong>Inspired</strong> helps creators connect their TikTok account securely using official TikTok Login Kit (OAuth 2.0 with PKCE), configure video captions and privacy settings, and either publish short videos directly or deliver them to TikTok Drafts/Inbox.
+        </p>
+        <div class="hero-actions">
+          <a href="/auth/tiktok" class="btn btn-tiktok">Connect / Login with TikTok</a>
+          <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+        </div>
+      </section>
+
+      <section id="features" class="grid-3">
+        <article class="feature-card">
+          <h3>Verified TikTok OAuth</h3>
+          <p>Sign in directly through TikTok's official consent screen. Inspired never sees or stores your TikTok password.</p>
+          <span class="scope-tag">user.info.basic</span>
+        </article>
+        <article class="feature-card">
+          <h3>Direct Post Publishing</h3>
+          <p>Choose your caption, audience privacy level, and Comment, Duet, and Stitch controls before publishing straight to your profile.</p>
+          <span class="scope-tag">video.publish</span>
+        </article>
+        <article class="feature-card">
+          <h3>Send to TikTok Drafts</h3>
+          <p>Upload edited clips straight into your TikTok Inbox/Drafts so you can add final audio or effects in the TikTok app.</p>
+          <span class="scope-tag">video.upload</span>
+        </article>
+      </section>
+
+      <section id="how-it-works" class="card">
+        <h2 style="margin: 0 0 6px;">How Inspired Works</h2>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+          Get started in three simple steps directly on <strong>inspired.my.id</strong>:
+        </p>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <h4>Authorize TikTok</h4>
+            <p>Click <strong>Connect / Login with TikTok</strong> and approve access on TikTok's official OAuth screen.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <h4>Configure Your Video</h4>
+            <p>Select a short MP4, MOV, or WebM video, enter your caption, and choose Direct Post or Draft/Inbox mode.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <h4>Upload &amp; Track Status</h4>
+            <p>Submit your upload and track live TikTok publishing status right inside the studio.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Authenticated Studio View -->
+    <div id="appView" class="studio-wrap hidden">
+      <div class="card">
+        <div class="profile">
+          <div class="profile-info">
+            <img id="avatarImg" class="avatar" src="" alt="TikTok Avatar">
+            <div>
+              <div id="displayName" style="font-weight: 700; font-size: 1.12rem;">TikTok User</div>
+              <div id="creatorHandle" style="font-size: 0.85rem; color: var(--muted);"></div>
+              <span class="badge">Connected via TikTok OAuth</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="logout()">Switch Account</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top: 0;">Upload &amp; Publish Video</h2>
+        <form id="uploadForm">
+          <label for="videoFile">Select Short Video (.mp4, .mov, .webm)</label>
+          <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm" required>
+          <div id="fileInfo" class="hint">Tip: Keep web uploads under 4 MB for smooth serverless processing.</div>
+
+          <div class="row">
+            <div>
+              <label for="publishMode">Publish Mode</label>
+              <select id="publishMode" onchange="toggleDirectPostFields()">
+                <option value="direct">Direct Post (video.publish)</option>
+                <option value="inbox">Send to TikTok Draft/Inbox (video.upload)</option>
+              </select>
+            </div>
+            <div id="privacyWrapper">
+              <label for="privacyLevel">Privacy Level</label>
+              <select id="privacyLevel">
+                <option value="SELF_ONLY">Only Me (SELF_ONLY)</option>
+                <option value="PUBLIC_TO_EVERYONE">Everyone (PUBLIC_TO_EVERYONE)</option>
+                <option value="MUTUAL_FOLLOW_FRIENDS">Friends (MUTUAL_FOLLOW_FRIENDS)</option>
+                <option value="FOLLOWER_OF_CREATOR">Followers (FOLLOWER_OF_CREATOR)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="directFields">
+            <label for="caption">Title / Caption</label>
+            <textarea id="caption" rows="3" maxlength="2200" placeholder="Write a caption for your TikTok video... #inspired"></textarea>
+
+            <div class="checks">
+              <label class="check-item"><input type="checkbox" id="allowComment" checked> Allow Comments</label>
+              <label class="check-item"><input type="checkbox" id="allowDuet" checked> Allow Duet</label>
+              <label class="check-item"><input type="checkbox" id="allowStitch" checked> Allow Stitch</label>
+            </div>
+
+            <div class="consent-box">
+              <label class="check-item">
+                <input type="checkbox" id="confirmPublish" required>
+                <span>I confirm publishing this video to my TikTok account (<strong id="confirmName">account</strong>) with the selected privacy settings.</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <button id="submitBtn" type="submit" class="btn btn-tiktok">Upload &amp; Post to TikTok</button>
+          </div>
+        </form>
+
+        <div id="statusBox" class="status"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Inspired</strong> (inspired.my.id) &mdash; Operated by Bajas Satrio</div>
+      <div class="footer-links">
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="mailto:bajassatrio@gmail.com">bajassatrio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const MAX_VERCEL_BYTES = 4.4 * 1024 * 1024;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showStatus(type, htmlMsg, targetId = "statusBox") {
+      const box = $(targetId);
+      box.className = `status ${type}`;
+      box.innerHTML = htmlMsg;
+    }
+
+    function toggleDirectPostFields() {
+      const isDirect = $("publishMode").value === "direct";
+      $("directFields").classList.toggle("hidden", !isDirect);
+      $("privacyWrapper").classList.toggle("hidden", !isDirect);
+      $("confirmPublish").required = isDirect;
+      $("submitBtn").textContent = isDirect ? "Upload & Post to TikTok" : "Upload to TikTok Inbox/Draft";
+    }
+
+    $("videoFile").addEventListener("change", () => {
+      const file = $("videoFile").files[0];
+      if (!file) {
+        $("fileInfo").textContent = "Tip: Keep web uploads under 4 MB for smooth serverless processing.";
+        return;
+      }
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      $("fileInfo").textContent = `Selected: ${file.name} (${mb} MB)`;
+    });
+
+    async function loadSession() {
+      const params = new URLSearchParams(window.location.search);
+      const oauthErr = params.get("error");
+      if (oauthErr) {
+        showStatus("err", `OAuth Error: ${escapeHtml(oauthErr)}`, "globalStatus");
+      }
+
+      const res = await fetch("/api/me");
+      if (!res.ok) {
+        $("landingView").classList.remove("hidden");
+        $("navLoginBtn").classList.remove("hidden");
+        $("appView").classList.add("hidden");
+        $("logoutBtn").classList.add("hidden");
+        return;
+      }
+
+      const data = await res.json();
+      $("landingView").classList.add("hidden");
+      $("navLoginBtn").classList.add("hidden");
+      $("appView").classList.remove("hidden");
+      $("logoutBtn").classList.remove("hidden");
+
+      const displayName = data.user.display_name || "TikTok User";
+      $("displayName").textContent = displayName;
+      $("confirmName").textContent = displayName;
+      $("avatarImg").src = data.user.avatar_url || "";
+
+      if (data.creator) {
+        if (data.creator.creator_username) {
+          $("creatorHandle").textContent = `@${data.creator.creator_username}`;
+        }
+        if (data.creator.comment_disabled) {
+          $("allowComment").checked = false;
+          $("allowComment").disabled = true;
+        }
+        if (data.creator.duet_disabled) {
+          $("allowDuet").checked = false;
+          $("allowDuet").disabled = true;
+        }
+        if (data.creator.stitch_disabled) {
+          $("allowStitch").checked = false;
+          $("allowStitch").disabled = true;
+        }
+        if (Array.isArray(data.creator.privacy_level_options) && data.creator.privacy_level_options.length) {
+          const select = $("privacyLevel");
+          select.innerHTML = "";
+          const labels = {
+            PUBLIC_TO_EVERYONE: "Everyone (PUBLIC_TO_EVERYONE)",
+            MUTUAL_FOLLOW_FRIENDS: "Friends (MUTUAL_FOLLOW_FRIENDS)",
+            FOLLOWER_OF_CREATOR: "Followers (FOLLOWER_OF_CREATOR)",
+            SELF_ONLY: "Only Me (SELF_ONLY)"
+          };
+          data.creator.privacy_level_options.forEach((opt) => {
+            const o = document.createElement("option");
+            o.value = opt;
+            o.textContent = labels[opt] || opt;
+            select.appendChild(o);
+          });
+        }
+      }
+    }
+
+    $("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = $("videoFile").files[0];
+      if (!file) return;
+
+      const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+      if (!isLocal && file.size > MAX_VERCEL_BYTES) {
+        showStatus(
+          "err",
+          `File is ${(file.size / (1024 * 1024)).toFixed(2)} MB. Please choose a short video under 4.4 MB for web upload.`
+        );
+        return;
+      }
+
+      const btn = $("submitBtn");
+      btn.disabled = true;
+      showStatus("info", "Initializing upload and sending video to TikTok...");
+
+      try {
+        const meta = {
+          mode: $("publishMode").value,
+          title: $("caption").value.trim(),
+          privacy_level: $("privacyLevel").value,
+          disable_comment: !$("allowComment").checked,
+          disable_duet: !$("allowDuet").checked,
+          disable_stitch: !$("allowStitch").checked,
+          file_name: file.name,
+          mime_type: file.type || "video/mp4"
+        };
+
+        const res = await fetch("/api/upload", {
+          method: "POST",
+          headers: {
+            "X-Upload-Meta": encodeURIComponent(JSON.stringify(meta)),
+            "Content-Type": file.type || "video/mp4"
+          },
+          body: file
+        });
+
+        const rawText = await res.text();
+        let result;
+        try {
+          result = JSON.parse(rawText);
+        } catch {
+          throw new Error(res.status === 413 ? "Video exceeds the 4.5 MB serverless upload limit." : `Server error (${res.status}): ${rawText.slice(0, 140)}`);
+        }
+
+        if (!res.ok) {
+          throw new Error(result.error || "Upload failed");
+        }
+
+        const publishId = result.publish_id;
+        showStatus("info", `Video uploaded! Publish ID: <code>${escapeHtml(publishId)}</code>. Checking TikTok status...`);
+
+        for (let i = 0; i < 6; i++) {
+          await new Promise((r) => setTimeout(r, 2500));
+          const stRes = await fetch(`/api/status?publish_id=${encodeURIComponent(publishId)}`);
+          const stData = await stRes.json();
+          const status = stData?.data?.status;
+          if (status === "PUBLISH_COMPLETE" || status === "SEND_TO_USER_INBOX") {
+            showStatus(
+              "ok",
+              `<strong>Success!</strong> Status: <code>${escapeHtml(status)}</code><br>Publish ID: <code>${escapeHtml(publishId)}</code><br>Check your TikTok profile or Inbox/Notifications.`
+            );
+            return;
+          }
+          if (status === "FAILED") {
+            throw new Error(`TikTok publish failed: ${stData?.data?.fail_reason || "Unknown reason"}`);
+          }
+        }
+
+        showStatus(
+          "ok",
+          `<strong>Upload Submitted!</strong> Publish ID: <code>${escapeHtml(publishId)}</code>. TikTok is still processing the video—check your TikTok account shortly.`
+        );
+      } catch (err) {
+        showStatus("err", escapeHtml(err.message));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function logout() {
+      await fetch("/api/logout", { method: "POST" });
+      window.location.href = "/";
+    }
+
+    loadSession();
+  </script>
 </body>
 </html>
