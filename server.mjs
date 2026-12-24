@@ -45,6 +45,10 @@ const STATIC_FILES = {
     file: "tiktokM0tG0VKy1sN99V0cYziW5n2YVGjYhgQ7.txt",
     type: "text/plain; charset=utf-8",
   },
+  "/tiktokBBuy3yzcbXF9TLfw4zEhRjZ6PleUK01f.txt": {
+    file: "tiktokBBuy3yzcbXF9TLfw4zEhRjZ6PleUK01f.txt",
+    type: "text/plain; charset=utf-8",
+  },
 };
 
 const API_ROUTES = {
