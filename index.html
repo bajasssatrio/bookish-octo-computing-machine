@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inspired — Official TikTok Content Publishing Studio</title>
-  <meta name="description" content="Inspired is a web-based creator studio that lets TikTok creators connect securely via TikTok OAuth, upload short videos, configure privacy settings, and publish directly or send drafts to TikTok.">
+  <title>Inspired — Studio Publikasi Konten TikTok Resmi</title>
+  <meta name="description" content="Inspired adalah studio konten berbasis web bagi kreator TikTok untuk terhubung secara aman melalui TikTok OAuth, mengunggah video pendek, mengatur privasi, dan mempublikasikan langsung atau mengirim draf ke TikTok.">
   <style>
     :root {
       --bg: #090b10;
@@ -331,18 +331,18 @@
         <div class="logo">I</div>
         <div>
           <div class="brand-title">Inspired</div>
-          <div class="brand-sub">TikTok Content Publishing Studio</div>
+          <div class="brand-sub">Studio Publikasi Konten TikTok</div>
         </div>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/privacy.html">Privacy</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="/terms.html">Ketentuan Layanan</a>
+        <a href="/privacy.html">Kebijakan Privasi</a>
       </nav>
       <div>
-        <a id="navLoginBtn" href="/auth/tiktok" class="btn btn-tiktok">Connect TikTok</a>
-        <button id="logoutBtn" class="btn btn-secondary hidden" onclick="logout()">Disconnect</button>
+        <a id="navLoginBtn" href="/auth/tiktok" class="btn btn-tiktok">Hubungkan TikTok</a>
+        <button id="logoutBtn" class="btn btn-secondary hidden" onclick="logout()">Putuskan Akun</button>
       </div>
     </div>
   </header>
@@ -350,125 +350,125 @@
   <main class="container">
     <div id="globalStatus" class="status"></div>
 
-    <!-- Public Product Website + Login View -->
+    <!-- Tampilan Halaman Produk Publik + Login -->
     <div id="landingView">
       <section class="hero">
-        <span class="pill">Official Creator Publishing Tool &bull; inspired.my.id</span>
-        <h1>Publish &amp; Manage Your TikTok Video Workflows in One Studio</h1>
+        <span class="pill">Alat Publikasi Kreator Resmi &bull; inspired.my.id</span>
+        <h1>Publikasikan &amp; Kelola Alur Video TikTok Anda dalam Satu Studio</h1>
         <p>
-          <strong>Inspired</strong> helps creators connect their TikTok account securely using official TikTok Login Kit (OAuth 2.0 with PKCE), configure video captions and privacy settings, and either publish short videos directly or deliver them to TikTok Drafts/Inbox.
+          <strong>Inspired</strong> membantu kreator menghubungkan akun TikTok secara aman menggunakan TikTok Login Kit resmi (OAuth 2.0 dengan PKCE), mengatur caption dan privasi video, serta mempublikasikan video pendek secara langsung atau mengirimkannya ke Draf/Inbox TikTok.
         </p>
         <div class="hero-actions">
-          <a href="/auth/tiktok" class="btn btn-tiktok">Connect / Login with TikTok</a>
-          <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+          <a href="/auth/tiktok" class="btn btn-tiktok">Hubungkan / Masuk dengan TikTok</a>
+          <a href="#cara-kerja" class="btn btn-secondary">Lihat Cara Kerja</a>
         </div>
       </section>
 
-      <section id="features" class="grid-3">
+      <section id="fitur" class="grid-3">
         <article class="feature-card">
-          <h3>Verified TikTok OAuth</h3>
-          <p>Sign in directly through TikTok's official consent screen. Inspired never sees or stores your TikTok password.</p>
+          <h3>Login OAuth TikTok Terverifikasi</h3>
+          <p>Masuk langsung melalui halaman izin resmi TikTok. Inspired tidak pernah melihat atau menyimpan kata sandi TikTok Anda.</p>
           <span class="scope-tag">user.info.basic</span>
         </article>
         <article class="feature-card">
-          <h3>Direct Post Publishing</h3>
-          <p>Choose your caption, audience privacy level, and Comment, Duet, and Stitch controls before publishing straight to your profile.</p>
+          <h3>Publikasi Langsung (Direct Post)</h3>
+          <p>Atur caption, tingkat privasi audiens, serta izin Komentar, Duet, dan Stitch sebelum mempublikasikan video langsung ke profil Anda.</p>
           <span class="scope-tag">video.publish</span>
         </article>
         <article class="feature-card">
-          <h3>Send to TikTok Drafts</h3>
-          <p>Upload edited clips straight into your TikTok Inbox/Drafts so you can add final audio or effects in the TikTok app.</p>
+          <h3>Kirim ke Draf / Inbox TikTok</h3>
+          <p>Unggah video yang sudah diedit langsung ke Kotak Masuk/Draf TikTok agar Anda dapat menambahkan audio atau efek akhir di aplikasi TikTok.</p>
           <span class="scope-tag">video.upload</span>
         </article>
       </section>
 
-      <section id="how-it-works" class="card">
-        <h2 style="margin: 0 0 6px;">How Inspired Works</h2>
+      <section id="cara-kerja" class="card">
+        <h2 style="margin: 0 0 6px;">Cara Kerja Inspired</h2>
         <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
-          Get started in three simple steps directly on <strong>inspired.my.id</strong>:
+          Mulai dalam tiga langkah mudah langsung di <strong>inspired.my.id</strong>:
         </p>
         <div class="steps-list">
           <div class="step-item">
             <div class="step-num">1</div>
-            <h4>Authorize TikTok</h4>
-            <p>Click <strong>Connect / Login with TikTok</strong> and approve access on TikTok's official OAuth screen.</p>
+            <h4>Otorisasi TikTok</h4>
+            <p>Klik <strong>Hubungkan / Masuk dengan TikTok</strong> dan setujui akses pada layar izin resmi TikTok.</p>
           </div>
           <div class="step-item">
             <div class="step-num">2</div>
-            <h4>Configure Your Video</h4>
-            <p>Select a short MP4, MOV, or WebM video, enter your caption, and choose Direct Post or Draft/Inbox mode.</p>
+            <h4>Atur Video Anda</h4>
+            <p>Pilih video pendek MP4, MOV, atau WebM, isi caption, lalu pilih mode Publikasi Langsung atau Draf/Inbox.</p>
           </div>
           <div class="step-item">
             <div class="step-num">3</div>
-            <h4>Upload &amp; Track Status</h4>
-            <p>Submit your upload and track live TikTok publishing status right inside the studio.</p>
+            <h4>Unggah &amp; Pantau Status</h4>
+            <p>Kirim unggahan Anda dan pantau status pemrosesan TikTok secara langsung di dalam studio.</p>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- Authenticated Studio View -->
+    <!-- Tampilan Studio Setelah Login -->
     <div id="appView" class="studio-wrap hidden">
       <div class="card">
         <div class="profile">
           <div class="profile-info">
-            <img id="avatarImg" class="avatar" src="" alt="TikTok Avatar">
+            <img id="avatarImg" class="avatar" src="" alt="Avatar TikTok">
             <div>
-              <div id="displayName" style="font-weight: 700; font-size: 1.12rem;">TikTok User</div>
+              <div id="displayName" style="font-weight: 700; font-size: 1.12rem;">Pengguna TikTok</div>
               <div id="creatorHandle" style="font-size: 0.85rem; color: var(--muted);"></div>
-              <span class="badge">Connected via TikTok OAuth</span>
+              <span class="badge">Terhubung melalui TikTok OAuth</span>
             </div>
           </div>
-          <button class="btn btn-secondary" onclick="logout()">Switch Account</button>
+          <button class="btn btn-secondary" onclick="logout()">Ganti Akun</button>
         </div>
       </div>
 
       <div class="card">
-        <h2 style="margin-top: 0;">Upload &amp; Publish Video</h2>
+        <h2 style="margin-top: 0;">Unggah &amp; Publikasikan Video</h2>
         <form id="uploadForm">
-          <label for="videoFile">Select Short Video (.mp4, .mov, .webm)</label>
+          <label for="videoFile">Pilih Video Pendek (.mp4, .mov, .webm)</label>
           <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm" required>
-          <div id="fileInfo" class="hint">Tip: Keep web uploads under 4 MB for smooth serverless processing.</div>
+          <div id="fileInfo" class="hint">Tips: Gunakan video berdurasi pendek (di bawah 4 MB) agar unggahan web berjalan lancar.</div>
 
           <div class="row">
             <div>
-              <label for="publishMode">Publish Mode</label>
+              <label for="publishMode">Mode Publikasi</label>
               <select id="publishMode" onchange="toggleDirectPostFields()">
-                <option value="direct">Direct Post (video.publish)</option>
-                <option value="inbox">Send to TikTok Draft/Inbox (video.upload)</option>
+                <option value="direct">Publikasi Langsung (video.publish)</option>
+                <option value="inbox">Kirim ke Draf/Inbox TikTok (video.upload)</option>
               </select>
             </div>
             <div id="privacyWrapper">
-              <label for="privacyLevel">Privacy Level</label>
+              <label for="privacyLevel">Tingkat Privasi</label>
               <select id="privacyLevel">
-                <option value="SELF_ONLY">Only Me (SELF_ONLY)</option>
-                <option value="PUBLIC_TO_EVERYONE">Everyone (PUBLIC_TO_EVERYONE)</option>
-                <option value="MUTUAL_FOLLOW_FRIENDS">Friends (MUTUAL_FOLLOW_FRIENDS)</option>
-                <option value="FOLLOWER_OF_CREATOR">Followers (FOLLOWER_OF_CREATOR)</option>
+                <option value="SELF_ONLY">Hanya Saya (SELF_ONLY)</option>
+                <option value="PUBLIC_TO_EVERYONE">Semua Orang (PUBLIC_TO_EVERYONE)</option>
+                <option value="MUTUAL_FOLLOW_FRIENDS">Teman (MUTUAL_FOLLOW_FRIENDS)</option>
+                <option value="FOLLOWER_OF_CREATOR">Pengikut (FOLLOWER_OF_CREATOR)</option>
               </select>
             </div>
           </div>
 
           <div id="directFields">
-            <label for="caption">Title / Caption</label>
-            <textarea id="caption" rows="3" maxlength="2200" placeholder="Write a caption for your TikTok video... #inspired"></textarea>
+            <label for="caption">Judul / Caption</label>
+            <textarea id="caption" rows="3" maxlength="2200" placeholder="Tulis caption untuk video TikTok Anda... #inspired"></textarea>
 
             <div class="checks">
-              <label class="check-item"><input type="checkbox" id="allowComment" checked> Allow Comments</label>
-              <label class="check-item"><input type="checkbox" id="allowDuet" checked> Allow Duet</label>
-              <label class="check-item"><input type="checkbox" id="allowStitch" checked> Allow Stitch</label>
+              <label class="check-item"><input type="checkbox" id="allowComment" checked> Izinkan Komentar</label>
+              <label class="check-item"><input type="checkbox" id="allowDuet" checked> Izinkan Duet</label>
+              <label class="check-item"><input type="checkbox" id="allowStitch" checked> Izinkan Stitch</label>
             </div>
 
             <div class="consent-box">
               <label class="check-item">
                 <input type="checkbox" id="confirmPublish" required>
-                <span>I confirm publishing this video to my TikTok account (<strong id="confirmName">account</strong>) with the selected privacy settings.</span>
+                <span>Saya mengonfirmasi untuk mempublikasikan video ini ke akun TikTok saya (<strong id="confirmName">akun</strong>) dengan pengaturan privasi yang dipilih.</span>
               </label>
             </div>
           </div>
 
           <div style="margin-top: 18px;">
-            <button id="submitBtn" type="submit" class="btn btn-tiktok">Upload &amp; Post to TikTok</button>
+            <button id="submitBtn" type="submit" class="btn btn-tiktok">Unggah &amp; Posting ke TikTok</button>
           </div>
         </form>
 
@@ -479,10 +479,10 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>&copy; 2026 <strong>Inspired</strong> (inspired.my.id) &mdash; Operated by Bajas Satrio</div>
+      <div>&copy; 2026 <strong>Inspired</strong> (inspired.my.id) &mdash; Dikelola oleh Bajas Satrio</div>
       <div class="footer-links">
-        <a href="/terms.html">Terms of Service</a>
-        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Ketentuan Layanan</a>
+        <a href="/privacy.html">Kebijakan Privasi</a>
         <a href="mailto:bajassatrio@gmail.com">bajassatrio@gmail.com</a>
       </div>
     </div>
@@ -512,24 +512,24 @@
       $("directFields").classList.toggle("hidden", !isDirect);
       $("privacyWrapper").classList.toggle("hidden", !isDirect);
       $("confirmPublish").required = isDirect;
-      $("submitBtn").textContent = isDirect ? "Upload & Post to TikTok" : "Upload to TikTok Inbox/Draft";
+      $("submitBtn").textContent = isDirect ? "Unggah & Posting ke TikTok" : "Unggah ke Draf/Inbox TikTok";
     }
 
     $("videoFile").addEventListener("change", () => {
       const file = $("videoFile").files[0];
       if (!file) {
-        $("fileInfo").textContent = "Tip: Keep web uploads under 4 MB for smooth serverless processing.";
+        $("fileInfo").textContent = "Tips: Gunakan video berdurasi pendek (di bawah 4 MB) agar unggahan web berjalan lancar.";
         return;
       }
       const mb = (file.size / (1024 * 1024)).toFixed(2);
-      $("fileInfo").textContent = `Selected: ${file.name} (${mb} MB)`;
+      $("fileInfo").textContent = `File dipilih: ${file.name} (${mb} MB)`;
     });
 
     async function loadSession() {
       const params = new URLSearchParams(window.location.search);
       const oauthErr = params.get("error");
       if (oauthErr) {
-        showStatus("err", `OAuth Error: ${escapeHtml(oauthErr)}`, "globalStatus");
+        showStatus("err", `Kesalahan OAuth: ${escapeHtml(oauthErr)}`, "globalStatus");
       }
 
       const res = await fetch("/api/me");
@@ -547,7 +547,7 @@
       $("appView").classList.remove("hidden");
       $("logoutBtn").classList.remove("hidden");
 
-      const displayName = data.user.display_name || "TikTok User";
+      const displayName = data.user.display_name || "Pengguna TikTok";
       $("displayName").textContent = displayName;
       $("confirmName").textContent = displayName;
       $("avatarImg").src = data.user.avatar_url || "";
@@ -572,10 +572,10 @@
           const select = $("privacyLevel");
           select.innerHTML = "";
           const labels = {
-            PUBLIC_TO_EVERYONE: "Everyone (PUBLIC_TO_EVERYONE)",
-            MUTUAL_FOLLOW_FRIENDS: "Friends (MUTUAL_FOLLOW_FRIENDS)",
-            FOLLOWER_OF_CREATOR: "Followers (FOLLOWER_OF_CREATOR)",
-            SELF_ONLY: "Only Me (SELF_ONLY)"
+            PUBLIC_TO_EVERYONE: "Semua Orang (PUBLIC_TO_EVERYONE)",
+            MUTUAL_FOLLOW_FRIENDS: "Teman (MUTUAL_FOLLOW_FRIENDS)",
+            FOLLOWER_OF_CREATOR: "Pengikut (FOLLOWER_OF_CREATOR)",
+            SELF_ONLY: "Hanya Saya (SELF_ONLY)"
           };
           data.creator.privacy_level_options.forEach((opt) => {
             const o = document.createElement("option");
@@ -596,14 +596,14 @@
       if (!isLocal && file.size > MAX_VERCEL_BYTES) {
         showStatus(
           "err",
-          `File is ${(file.size / (1024 * 1024)).toFixed(2)} MB. Please choose a short video under 4.4 MB for web upload.`
+          `Ukuran file ${(file.size / (1024 * 1024)).toFixed(2)} MB. Harap pilih video pendek di bawah 4,4 MB untuk unggahan web.`
         );
         return;
       }
 
       const btn = $("submitBtn");
       btn.disabled = true;
-      showStatus("info", "Initializing upload and sending video to TikTok...");
+      showStatus("info", "Memulai unggahan dan mengirim video ke TikTok...");
 
       try {
         const meta = {
@@ -631,15 +631,15 @@
         try {
           result = JSON.parse(rawText);
         } catch {
-          throw new Error(res.status === 413 ? "Video exceeds the 4.5 MB serverless upload limit." : `Server error (${res.status}): ${rawText.slice(0, 140)}`);
+          throw new Error(res.status === 413 ? "Ukuran video melebihi batas unggahan server 4,5 MB." : `Kesalahan server (${res.status}): ${rawText.slice(0, 140)}`);
         }
 
         if (!res.ok) {
-          throw new Error(result.error || "Upload failed");
+          throw new Error(result.error || "Unggahan gagal");
         }
 
         const publishId = result.publish_id;
-        showStatus("info", `Video uploaded! Publish ID: <code>${escapeHtml(publishId)}</code>. Checking TikTok status...`);
+        showStatus("info", `Video terunggah! Publish ID: <code>${escapeHtml(publishId)}</code>. Memeriksa status di TikTok...`);
 
         for (let i = 0; i < 6; i++) {
           await new Promise((r) => setTimeout(r, 2500));
@@ -649,18 +649,18 @@
           if (status === "PUBLISH_COMPLETE" || status === "SEND_TO_USER_INBOX") {
             showStatus(
               "ok",
-              `<strong>Success!</strong> Status: <code>${escapeHtml(status)}</code><br>Publish ID: <code>${escapeHtml(publishId)}</code><br>Check your TikTok profile or Inbox/Notifications.`
+              `<strong>Berhasil!</strong> Status: <code>${escapeHtml(status)}</code><br>Publish ID: <code>${escapeHtml(publishId)}</code><br>Silakan periksa profil TikTok atau Inbox/Notifikasi Anda.`
             );
             return;
           }
           if (status === "FAILED") {
-            throw new Error(`TikTok publish failed: ${stData?.data?.fail_reason || "Unknown reason"}`);
+            throw new Error(`Publikasi TikTok gagal: ${stData?.data?.fail_reason || "Alasan tidak diketahui"}`);
           }
         }
 
         showStatus(
           "ok",
-          `<strong>Upload Submitted!</strong> Publish ID: <code>${escapeHtml(publishId)}</code>. TikTok is still processing the video—check your TikTok account shortly.`
+          `<strong>Unggahan Terkirim!</strong> Publish ID: <code>${escapeHtml(publishId)}</code>. TikTok masih memproses video—silakan cek akun TikTok Anda beberapa saat lagi.`
         );
       } catch (err) {
         showStatus("err", escapeHtml(err.message));
